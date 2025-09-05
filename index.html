@@ -1,41 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Todo List</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <div class="todo-container">
-    <h1>Todo List</h1>
-    <form id="todo-form">
-      <input type="text" id="todo-input" placeholder="Add a todo..." />
-      <input type="date" id="todo-date" />
-      <button type="submit" id="add-btn">+</button>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center">
+  <div class="bg-gray-800 shadow-lg rounded-xl p-6 w-full max-w-lg">
+    <h1 class="text-2xl font-bold text-center mb-4">Todo List</h1>
+
+    <form id="todo-form" class="flex gap-2 mb-4">
+      <input type="text" id="todo-input" placeholder="Add a todo..."
+        class="flex-1 p-2 rounded-lg border border-gray-600 bg-gray-700 focus:outline-none" />
+      <input type="date" id="todo-date"
+        class="p-2 rounded-lg border border-gray-600 bg-gray-700 focus:outline-none" />
+      <button type="submit"
+        class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 rounded-lg">+</button>
     </form>
 
-    <div class="controls">
-      <button id="filter-btn">Filter</button>
-      <button id="delete-all-btn">Delete All</button>
+    <div class="flex justify-between mb-4">
+      <button id="filter-btn" class="bg-gray-700 hover:bg-indigo-500 px-3 py-1 rounded-lg">Filter</button>
+      <button id="delete-all-btn" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded-lg">Delete All</button>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Task</th>
-          <th>Due Date</th>
-          <th>Status</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="todo-list">
-        <tr><td colspan="4" class="empty">No task found</td></tr>
-      </tbody>
-    </table>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-700">
+          <tr>
+            <th class="p-2 text-left">Task</th>
+            <th class="p-2 text-left">Due Date</th>
+            <th class="p-2 text-left">Status</th>
+            <th class="p-2 text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="todo-list">
+          <tr>
+            <td colspan="4" class="text-center text-gray-400 py-4">No task found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <script src="js/script.js"></script>
 </body>
 </html>
+
